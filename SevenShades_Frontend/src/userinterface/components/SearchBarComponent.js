@@ -1,7 +1,14 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 export default function SearchBarComponent(props)
 
-{
+{   const [text,setText]=useState('')
+    const navigate=useNavigate()
+    const handleSearch=()=>{
+      if(text.trim().length>0)
+        navigate('/productshome',{state:{pageview:'Search',products:{search:text.trim()}}})
+    }
     return(
    <div style={{
     background: "#fff",
@@ -15,7 +22,7 @@ export default function SearchBarComponent(props)
   }}>
     
     
-    <input type="text"      placeholder='Search Brands & Products Here....' style={{
+    <input type="text" value={text} onChange={(e)=>setText(e.target.value)} onKeyDown={(e)=>{if(e.key==='Enter')handleSearch()}} placeholder='Search Brands & Products Here....' style={{
    
         background: "#fff",
         borderRadius: 10,
@@ -30,6 +37,6 @@ export default function SearchBarComponent(props)
        
        
       }} />
-      <SearchOutlinedIcon  style={{color:'black'}}/>
+      <SearchOutlinedIcon onClick={handleSearch} style={{color:'black',cursor:'pointer'}}/>
     </div>)
 }

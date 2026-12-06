@@ -60,17 +60,20 @@ re_path(r'^api/banners_submit', banners_views.Banners_Submit),
   #users
 re_path(r'^api/user_main_category_list', userinterface.User_MainCategory_List),
 re_path(r'^api/user_subcategory_list_by_maincategoryid', userinterface.user_subcategory_list_by_maincategoryid),
+re_path(r'^api/user_brand_list_by_category', userinterface.Brand_List_By_Category),
 re_path(r'^api/user_brand_list', userinterface.Brand_List),
 re_path(r'^api/banner_list', userinterface.Banner_List),
 re_path(r'^api/user_maincategory_list', userinterface.Category_List),
 re_path(r'^api/user_subcategory_list', userinterface.Subcategory_List),
-re_path(r'^api/user_brand_list', userinterface.Brand_List),
 re_path(r'^api/user_products_maincategory', userinterface.User_Products_Maincategory),
 re_path(r'^api/user_productsdetails_by_id', userinterface.User_ProductsDetails_By_Id),
 re_path(r'^api/user_submit', userinterface.User_Submit),
 re_path(r'^api/check_user_login', userinterface.CheckUserLogin),
 re_path(r'^api/fetch_user_address', userinterface.FetchUserAddress),
 re_path(r'^api/address_submit', userinterface.Address_Submit),
+re_path(r'^api/user_products_subcategory', userinterface.User_Products_Subcategory),
+re_path(r'^api/user_products_brand', userinterface.User_Products_Brand),
+re_path(r'^api/user_product_search', userinterface.User_Product_Search),
 
 
 

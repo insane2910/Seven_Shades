@@ -6,36 +6,40 @@ from django.shortcuts import render
 from  sevenshadesapp.models import Banners
 from sevenshadesapp.serializer import BannersSerializer
 from rest_framework.decorators import api_view
+import os
 from django.core.files.storage import default_storage
 
 # Create your views here.
 
 def Upload_Files(files):
+    """Save every uploaded 'icon' file into static/ and return the stored names, comma separated."""
     iconname=[]
     for uploaded_file in files.getlist('icon'):
             file_path = default_storage.save('static/' + uploaded_file.name, uploaded_file)
-            print(file_path)
-            iconname.append(uploaded_file.name)
+            # storage may rename the file to avoid collisions, so keep the name it actually used
+            iconname.append(os.path.basename(file_path))
     return ",".join(iconname)
+
+
+def _plain_data(request):
+    """request.data is an immutable QueryDict for multipart posts; return a mutable plain dict."""
+    try:
+        return {key: request.data.get(key) for key in request.data.keys()}
+    except AttributeError:
+        return dict(request.data)
 
 @api_view(['GET', 'POST', 'DELETE'])
 def Banners_Submit(request):
-  
  try:
-   
    if request.method=='POST':
-    print("FILLEEEEES",dict(request.FILES),'\n\n')
-    print(request.data['icon'],'\n\n')
-    filenames=Upload_Files(request.FILES)
-    request.data['icon'] = filenames
-    print(request.data)
-    banners_serializer=BannersSerializer(data=request.data)
-
-   if(banners_serializer.is_valid()):   
+    data=_plain_data(request)
+    data['icon'] = Upload_Files(request.FILES)
+    banners_serializer=BannersSerializer(data=data)
+    if(banners_serializer.is_valid()):
       banners_serializer.save()
       return JsonResponse({"message":'Banners Submitted Successfully',"status":True},safe=False)
-   else:
-      return JsonResponse({"message":'Fail to  submit Banners',"status":False},safe=False) 
+    print("Validation errors:",banners_serializer.errors)
+   return JsonResponse({"message":'Fail to  submit Banners',"status":False},safe=False)
  except Exception as e:
     print("Error submit:",e)
-    return JsonResponse({"message":'Fail to  submit banners',"status":False},safe=False) 
+    return JsonResponse({"message":'Fail to  submit banners',"status":False},safe=False)

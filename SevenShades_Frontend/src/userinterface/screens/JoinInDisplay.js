@@ -23,7 +23,7 @@ import { postData } from '../../services/FetchDjangoApiService';
 import { useNavigate } from 'react-router-dom';
 import LoginHeader from "../components/LoginHeader"
 import Swal from "sweetalert2"
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 function Copyright(props) {
   return (
     <Typography variant="body2" color="text.secondary" align="center" {...props}>
@@ -40,6 +40,7 @@ function Copyright(props) {
 // TODO remove, this demo shouldn't need to reset the theme.
 
 const defaultTheme = createTheme();
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 export default function AdminLOgin() {
   const [emailid,setEmailid]=useState('') 
@@ -51,10 +52,16 @@ export default function AdminLOgin() {
   const [month, setMonth] = useState('')
   const [year, setYear] = useState('') 
    const dispatch=useDispatch()
+   const cart=useSelector(state=>state.product)
   var navigate=useNavigate()
   const handleSubmit = async() => {
-  
-    var dob=year+"-"+month+"-"+day
+    if(!/^[0-9]{10}$/.test(mobileno))
+    { Swal.fire({title:"The Seven Shades",text:"Please enter a valid 10 digit mobile number",icon:"warning",toast:true}); return }
+    if(!/^\S+@\S+\.\S+$/.test(emailid))
+    { Swal.fire({title:"The Seven Shades",text:"Please enter a valid email address",icon:"warning",toast:true}); return }
+    if(!firstname || !password)
+    { Swal.fire({title:"The Seven Shades",text:"First name and password are required",icon:"warning",toast:true}); return }
+    var dob=(year&&month&&day)?`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`:''
     var body={mobileno,emailid,firstname,lastname,password,dob}
     var result = await postData('user_submit', body);
             console.log(result)
@@ -66,11 +73,13 @@ export default function AdminLOgin() {
                     icon: "success",
                     toast: true,
                 });
-                dispatch({type:'ADD_USER',payload:[mobileno,body]})
+                var {password:_pwd,...userInfo}=body
+                dispatch({type:'ADD_USER',payload:[mobileno,userInfo]})
+                navigate(Object.keys(cart).length>0?'/displaycheckout':'/home')
             } else {
                 Swal.fire({
                     title: "The Seven Shades",
-                    text: result ? result.message : "Unknown error occurred",
+                    text: result?.message==='Fail to  submit User' ? "Mobile number or email is already registered" : (result?.message || "Unknown error occurred"),
                     icon: "error",
                     toast: true,
                 });
@@ -85,7 +94,7 @@ export default function AdminLOgin() {
       <Grid item xs={12} md={8}>
     <div style={{ padding:'2%',color:'#000',fontWeight:'bold',justifyContent:'center',textAlign:'center',fontSize:'3vw',fontFamily: "League Gothic",letterSpacing: 1 }}>
       
-    SevenShades<div style={{fontSize:'1.5vw'}}>CHECK OUT</div></div>
+    <span style={{cursor:'pointer'}} onClick={()=>navigate('/home')}>SevenShades</span><div style={{fontSize:'1.5vw'}}>JOIN</div></div>
     <div style={{width:'100%',backgroundColor:'white',padding:'2%'}}>
     <ThemeProvider theme={defaultTheme}>
       <Container   maxWidth="xs">
@@ -202,18 +211,7 @@ export default function AdminLOgin() {
             onChange={(e) => setMonth(e.target.value)}
         >
             <MenuItem value="">Month</MenuItem>
-            <MenuItem value="January">January</MenuItem>
-            <MenuItem value="February">February</MenuItem>
-            <MenuItem value="February">March</MenuItem>
-            <MenuItem value="February">April</MenuItem>
-            <MenuItem value="February">May</MenuItem>
-            <MenuItem value="February">June</MenuItem>
-            <MenuItem value="February">July</MenuItem>
-            <MenuItem value="February">August</MenuItem>
-            <MenuItem value="February">September</MenuItem>
-            <MenuItem value="February">October</MenuItem>
-            <MenuItem value="February">November</MenuItem>
-            <MenuItem value="February">December</MenuItem>
+            {MONTHS.map((m,i)=><MenuItem key={m} value={i+1}>{m}</MenuItem>)}
             
         </Select>
     </FormControl>
@@ -226,7 +224,7 @@ export default function AdminLOgin() {
         >
             <MenuItem value="">Year</MenuItem>
             {Array.from({ length: 100 }, (_, i) => (
-                <MenuItem key={2024 - i} value={2024 - i}>{2024 - i}</MenuItem>
+                <MenuItem key={new Date().getFullYear() - i} value={new Date().getFullYear() - i}>{new Date().getFullYear() - i}</MenuItem>
             ))}
         </Select>
     </FormControl>
@@ -245,7 +243,7 @@ export default function AdminLOgin() {
               sx={{ mt: 3, mb: 2 }}
               onClick={handleSubmit}
             >
-              CONTINUE TO CHECKOUT
+              JOIN SEVENSHADES
             </Button>
             
 

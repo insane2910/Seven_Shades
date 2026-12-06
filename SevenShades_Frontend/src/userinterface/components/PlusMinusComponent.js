@@ -9,17 +9,17 @@ setValue(props.value)
   },[props.value])
 
     const handlePlus=()=>{
-     var v=value
-     v=v+1
-     setValue(v)
-     props.onChange(v)
+     var v=value+1
+     // parent may reject the change (e.g. no size selected / out of stock) by returning false
+     if(props.onChange(v)!==false)
+       setValue(v)
     }
     const handleMinus=()=>{
         var v=value
         if(v>=1)
         {v=v-1
-        setValue(v)}
-        props.onChange(v)
+        if(props.onChange(v)!==false)
+          setValue(v)}
    
 
     }

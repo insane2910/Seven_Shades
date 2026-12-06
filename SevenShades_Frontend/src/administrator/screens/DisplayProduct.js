@@ -322,7 +322,7 @@ export default function DisplayProduct()
               <div>
                 <Button variant="contained" component='label'>
                     Upload Icon
-                    <input type="file" hidden accept="images/*" onChange={handleChange}/>
+                    <input type="file" hidden accept="image/*" onChange={handleChange}/>
                 </Button>
                 </div>:<div><Button onClick={handleEditIcon}>Save</Button><Button onClick={handleCancel}>Cancel</Button></div>}
             </Grid>

@@ -10,15 +10,15 @@ export default function SliderComponent(props) {
     dots: true,
     infinite: true,
     
-    autoPlay:true,
+    autoplay:true,
     autoplaySpeed:3000,
     slidesToShow: 1,
     slidesToScroll: 1
   };
   var data=props.data 
   const showSlider=()=>{
-   return data.map((item)=>{
-    return <div><img src={`${serverURL}/static/${item}`} style={{width:'98%',height:'46%'}}/></div>
+   return data.filter(item=>item).map((item)=>{
+    return <div key={item}><img src={`${serverURL}/static/${item}`} style={{width:'100%',aspectRatio:'1920/504',objectFit:'cover'}}/></div>
    })
 
   }

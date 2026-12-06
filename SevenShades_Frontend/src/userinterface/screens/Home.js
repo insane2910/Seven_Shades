@@ -16,7 +16,7 @@ export default function Home(props)
 
     const fetchAllBanners=async()=>{
         var result=await getData("banner_list")
-        var images=result.data.icon.split(",")
+        var images=(result?.data?.icon||"").split(",").filter(item=>item)
 
         
         setListBanner(images)
@@ -24,20 +24,19 @@ export default function Home(props)
     }
     const fetchAllBrands=async()=>{
         var result=await getData("user_brand_list")
-          console.log("BBBRRRRAND:",result)        
 
         
-        setBrandList(result.data)
+        setBrandList(result?.data||[])
 
     }
     const fetchAllSubcategoryList=async()=>{
         var result=await getData("user_subcategory_list")
-        setSubCategoryList(result.data)
+        setSubCategoryList(result?.data||[])
 
     }
     const fetchAllMainCategoryList=async()=>{
         var result=await getData("user_maincategory_list")
-        setMainCategoryList(result.data)
+        setMainCategoryList(result?.data||[])
 
     }
     

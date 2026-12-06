@@ -6,6 +6,7 @@ from django.shortcuts import render
 from  sevenshadesapp.models import Users,UserAddress, MainCategory,SubCategory,Brand,Product,Banners,ProductDetail
 from sevenshadesapp.serializer import UserAddressSerializer, UserAddressGetSerializer, UserSerializer,UserAddressGetSerializer, ProductDetailGetSerializer, BrandSerializer, MainCategorySerializer,SubCategoryGetSerializer,BrandSerializer,ProductGetSerializer,BannersSerializer
 from rest_framework.decorators import api_view
+from django.db.models import Q
  
 # Create your views here.
 @api_view(['GET', 'POST', 'DELETE'])
@@ -43,7 +44,7 @@ def user_subcategory_list_by_maincategoryid(request):
     return JsonResponse({"data":[],"status":False},safe=False)
    
 @api_view(['GET', 'POST', 'DELETE'])
-def Brand_List(request):
+def Brand_List_By_Category(request):
   
  try:
    if request.method=='POST': 
@@ -65,7 +66,6 @@ def fetchData(field,data):
     result={}
     for row in data:
        mydata=dict(row) 
-       print(dict(mydata[field]))
        record=dict(mydata[field])
        result[record['id']]=record
     finalresult=list(result.values())
@@ -76,10 +76,10 @@ def Banner_List(request):
   
  try:
    if request.method=='GET': 
-      banner_list=Banners.objects.all() 
-      banner_serializer_list=BannersSerializer(banner_list,many=True) 
-      
-      return JsonResponse({"data":banner_serializer_list.data[0],"status":True},safe=False) 
+      banner=Banners.objects.order_by('-id').first()  # latest uploaded banner set
+      if banner is None:
+         return JsonResponse({"data":{"icon":""},"status":False},safe=False)
+      return JsonResponse({"data":BannersSerializer(banner).data,"status":True},safe=False) 
    else:
       return JsonResponse({"data":[],"status":False},safe=False) 
  except Exception as e:
@@ -195,7 +195,8 @@ def CheckUserLogin(request):
    
     user_serializer=UserSerializer(userLogin,many=True)
     if(len(user_serializer.data)==1):
-      return JsonResponse({"data":user_serializer.data,"message":'Success',"status":True},safe=False)
+      data=[{k:v for k,v in dict(row).items() if k!='password'} for row in user_serializer.data]
+      return JsonResponse({"data":data,"message":'Success',"status":True},safe=False)
     else:
       return JsonResponse({"data":[],"message":'Fail',"status":False},safe=False) 
  except Exception as e:
@@ -243,3 +244,40 @@ def Address_Submit(request):  # This API is called by "axios", result is returne
         print("Error submit:",e)
         return JsonResponse({"message":'Fail To Submit Product',"status":False},safe=False)
     
+
+def _product_list_response(queryset):
+    return JsonResponse({"data":ProductGetSerializer(queryset,many=True).data,"status":True},safe=False)
+
+
+@api_view(['POST'])
+def User_Products_Subcategory(request):
+ try:
+    return _product_list_response(Product.objects.filter(subcategoryid_id=request.data['subcategoryid']))
+ except Exception as e:
+    print("Error submit:",e)
+    return JsonResponse({"data":[],"status":False},safe=False)
+
+
+@api_view(['POST'])
+def User_Products_Brand(request):
+ try:
+    return _product_list_response(Product.objects.filter(brandid_id=request.data['brandid']))
+ except Exception as e:
+    print("Error submit:",e)
+    return JsonResponse({"data":[],"status":False},safe=False)
+
+
+@api_view(['POST'])
+def User_Product_Search(request):
+ try:
+    text=str(request.data.get('search','')).strip()
+    if not text:
+       return JsonResponse({"data":[],"status":True},safe=False)
+    products=Product.objects.filter(
+       Q(productname__icontains=text) | Q(productdescription__icontains=text) |
+       Q(brandid__brandname__icontains=text) | Q(subcategoryid__subcategoryname__icontains=text) |
+       Q(maincategoryid__maincategoryname__icontains=text)).distinct()
+    return _product_list_response(products)
+ except Exception as e:
+    print("Error submit:",e)
+    return JsonResponse({"data":[],"status":False},safe=False)

@@ -4,6 +4,7 @@ import { Grid,Divider } from "@mui/material";
 import PlusMinusComponent from "./PlusMinusComponent";
 import { useDispatch,useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 export default function MyBag(props) {
   const classes = useComponentStyles();
   const user=useSelector(state=>state.user)
@@ -23,7 +24,6 @@ export default function MyBag(props) {
 
   var saveamount=totalamount-actualamount
 
- console.log('CART DATA',items)
   const payitems = [
     { id: '1', icon: 'f21.png' },
     { id: '2', icon: 'f22.png' },
@@ -33,27 +33,34 @@ export default function MyBag(props) {
   ];
 
   const handleChange=(v,product)=>{
-    // alert(v)
-    product['qty']=v
+    var stock=product.stock??999
+    if(v>stock)
+    {
+        Swal.fire({toast:true,position:'top-end',icon:'info',title:`Only ${stock} left in stock`,showConfirmButton:false,timer:1800})
+        return false
+    }
     if(v>=1)
     {
-        dispatch({type:'ADD_PRODUCT',payload:[product.id,product]})
+        dispatch({type:'ADD_PRODUCT',payload:[product.id,{...product,qty:v}]})
     }
     else
     {
         dispatch({type:'DELETE_PRODUCT',payload:[product.id]})
     }
-    props.setPageRefresh(!props.pageRefresh)
-    
     }
   const showAllItems = () => {
+    if(!items || items.length==0)
+      return <div style={{padding:30,textAlign:'center'}}>
+        <div style={{fontSize:20,fontWeight:'bold'}}>Your bag is empty</div>
+        <button onClick={()=>navigate('/home')} style={{marginTop:16,background:'#000',color:'#fff',padding:'10px 30px',border:'none',fontWeight:'bold',cursor:'pointer'}}>CONTINUE SHOPPING</button>
+      </div>
     return items.map((item) => (
-      <div className="cart_container" >
+      <div className="cart_container" key={item.id}>
         <Grid container spacing={2}>
           <Grid item xs={3}> 
           
             <div className="cart_item" style={{ justifyContent: 'center' ,alignItems:'center' }}>
-              <img src={`${serverURL}${item.productid.icon}`} alt={item.description} loading="lazy" style={{ width: '80%', height: '90%' }} />
+              <img onClick={()=>navigate('/productdetaildisplay',{state:{productid:item.productid?.id}})} src={item.icon?`${serverURL}/static/${item.icon.split(',')[0]}`:`${serverURL}${item.productid?.icon}`} alt={item?.productid?.productname} loading="lazy" style={{ width: '80%', aspectRatio:'5/6', objectFit:'cover', cursor:'pointer' }} />
             </div>
           </Grid>
           <Grid item xs={9}>
@@ -73,7 +80,7 @@ export default function MyBag(props) {
                 </div>
                 :
                 <div style={{width:'90%',display:'flex',justifyContent:'space-between'}} >
-                <span>{item?.price}</span>
+                <span>&#8377;{item?.price}</span>
                 <span style={{color:'#000'}}>&#8377;{item?.price*item.qty}</span>
 
                </div> 
@@ -84,17 +91,11 @@ export default function MyBag(props) {
               </div>
               <div style={{ display: 'flex', alignItems:'left',marginTop:'2%'}}>
               <div style={{ display: 'flex', justifyContent: 'space-evenly' }}>
-                <div style={{ fontSize: '1vw', justifyContent: 'center' }}>COLOR</div>
+                <div style={{ fontSize: '1vw', justifyContent: 'center' }}>{item?.color}</div>
                 <div style={{ borderLeft: '1px solid #ececec', height: 20, margin: 10, alignItems: 'center' }}></div>
                 <div style={{ fontSize: '1vw' }}>
-  <select style={{ width: 'auto', border: 'none', fontSize: '1vw', borderRadius: '3px', padding: '5%', height: 'auto', overflowY: 'scroll', maxHeight: '150px' }}>
-    <option>S</option>
-    <option data_testid="size-0">XS</option>
-    <option data_testid="size-1">S</option>
-    <option data_testid="size-2">M</option>
-    <option data_testid="size-3">L</option>
-    <option data_testid="size-4">XL</option>
-    <option data_testid="size-5">2XL</option>
+  <select value={item.selectedsize||''} onChange={(e)=>dispatch({type:'ADD_PRODUCT',payload:[item.id,{...item,selectedsize:e.target.value}]})} style={{ width: 'auto', border: 'none', fontSize: '1vw', borderRadius: '3px', padding: '5%', height: 'auto' }}>
+    {(item.size||'').split(',').map(sz=>sz.trim()).filter(sz=>sz).map(sz=><option key={sz} value={sz}>Size: {sz}</option>)}
   </select>
 </div>
 
@@ -118,6 +119,8 @@ export default function MyBag(props) {
     ));
   };
  const handleCheckUser=()=>{
+if(!items || items.length==0)
+{return}
 if(userData?.length>0)
 {navigate('/displaycheckout')}
 else
