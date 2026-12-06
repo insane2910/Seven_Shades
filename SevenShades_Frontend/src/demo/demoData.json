@@ -1,0 +1,1527 @@
+{
+ "maincategories": [
+  {
+   "id": 6,
+   "maincategoryname": "Men",
+   "icon": "/static/MEN.webp"
+  },
+  {
+   "id": 7,
+   "maincategoryname": "Women",
+   "icon": "/static/Women.webp"
+  }
+ ],
+ "subcategories": [
+  {
+   "id": 12,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryname": "Shirts",
+   "icon": "/static/check.webp"
+  },
+  {
+   "id": 13,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryname": "Jeans",
+   "icon": "/static/jeans.webp"
+  },
+  {
+   "id": 14,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryname": "Jackets",
+   "icon": "/static/l4.png"
+  },
+  {
+   "id": 15,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryname": "Shoes",
+   "icon": "/static/ad1.png"
+  },
+  {
+   "id": 16,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryname": "Accessories",
+   "icon": "/static/ae1.png"
+  },
+  {
+   "id": 17,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryname": "Dresses",
+   "icon": "/static/Dress.webp"
+  },
+  {
+   "id": 18,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryname": "Tops",
+   "icon": "/static/Women_47YTrek.webp"
+  },
+  {
+   "id": 19,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryname": "Boots",
+   "icon": "/static/Boots.webp"
+  },
+  {
+   "id": 20,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryname": "Sneakers",
+   "icon": "/static/Women_Shoes.webp"
+  }
+ ],
+ "brands": [
+  {
+   "id": 17,
+   "brandname": "Adidas",
+   "icon": "/static/adidas.png"
+  },
+  {
+   "id": 18,
+   "brandname": "Nike",
+   "icon": "/static/nike.png"
+  },
+  {
+   "id": 19,
+   "brandname": "Levi's",
+   "icon": "/static/levis.png"
+  },
+  {
+   "id": 20,
+   "brandname": "Lee",
+   "icon": "/static/lee.png"
+  },
+  {
+   "id": 21,
+   "brandname": "Calvin Klein",
+   "icon": "/static/CalvinKlein.png"
+  },
+  {
+   "id": 22,
+   "brandname": "Armani Exchange",
+   "icon": "/static/armaniexchange.png"
+  },
+  {
+   "id": 23,
+   "brandname": "Dr. Martens",
+   "icon": "/static/drmartins.png"
+  },
+  {
+   "id": 24,
+   "brandname": "Herschel",
+   "icon": "/static/Herschel.png"
+  },
+  {
+   "id": 25,
+   "brandname": "Pepe Jeans",
+   "icon": "/static/pepe.jpeg"
+  },
+  {
+   "id": 26,
+   "brandname": "Puma",
+   "icon": "/static/puma.png"
+  },
+  {
+   "id": 27,
+   "brandname": "Collusion",
+   "icon": "/static/collision.png"
+  },
+  {
+   "id": 28,
+   "brandname": "Red Tape",
+   "icon": "/static/rt.png"
+  },
+  {
+   "id": 29,
+   "brandname": "Skechers",
+   "icon": "/static/sk.png"
+  },
+  {
+   "id": 30,
+   "brandname": "Tommy Hilfiger",
+   "icon": "/static/tb1.png"
+  },
+  {
+   "id": 31,
+   "brandname": "Red Chief",
+   "icon": "/static/rc.png"
+  }
+ ],
+ "products": [
+  {
+   "id": 23,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 12,
+    "subcategoryname": "Shirts",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 27,
+    "brandname": "Collusion",
+    "icon": "/static/collision.png"
+   },
+   "productname": "Striped Revere Collar Shirt",
+   "productdescription": "Relaxed short-sleeve shirt with a revere collar.",
+   "icon": "/static/blue.webp"
+  },
+  {
+   "id": 24,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 12,
+    "subcategoryname": "Shirts",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 21,
+    "brandname": "Calvin Klein",
+    "icon": "/static/CalvinKlein.png"
+   },
+   "productname": "Pink Oxford Shirt",
+   "productdescription": "Classic long-sleeve oxford shirt.",
+   "icon": "/static/check.webp"
+  },
+  {
+   "id": 25,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 12,
+    "subcategoryname": "Shirts",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 30,
+    "brandname": "Tommy Hilfiger",
+    "icon": "/static/tb1.png"
+   },
+   "productname": "Blue Oxford Shirt",
+   "productdescription": "Everyday oversized oxford shirt.",
+   "icon": "/static/shirt.webp"
+  },
+  {
+   "id": 26,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 12,
+    "subcategoryname": "Shirts",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 25,
+    "brandname": "Pepe Jeans",
+    "icon": "/static/pepe.jpeg"
+   },
+   "productname": "Floral Print Shirt",
+   "productdescription": "Bold floral print short-sleeve shirt.",
+   "icon": "/static/men1.webp"
+  },
+  {
+   "id": 27,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 13,
+    "subcategoryname": "Jeans",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 19,
+    "brandname": "Levi's",
+    "icon": "/static/levis.png"
+   },
+   "productname": "Baggy Fit Jeans",
+   "productdescription": "Vintage wash baggy jeans.",
+   "icon": "/static/jeans.webp"
+  },
+  {
+   "id": 28,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 13,
+    "subcategoryname": "Jeans",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 21,
+    "brandname": "Calvin Klein",
+    "icon": "/static/CalvinKlein.png"
+   },
+   "productname": "Wide Leg Jeans",
+   "productdescription": "Light wash wide-leg jeans.",
+   "icon": "/static/ck2.png"
+  },
+  {
+   "id": 29,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 13,
+    "subcategoryname": "Jeans",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 20,
+    "brandname": "Lee",
+    "icon": "/static/lee.png"
+   },
+   "productname": "Slim Tapered Jeans",
+   "productdescription": "Slim tapered stretch jeans.",
+   "icon": "/static/lv1.webp"
+  },
+  {
+   "id": 30,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 13,
+    "subcategoryname": "Jeans",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 27,
+    "brandname": "Collusion",
+    "icon": "/static/collision.png"
+   },
+   "productname": "Wide Leg Trousers",
+   "productdescription": "Washed wide leg trousers.",
+   "icon": "/static/j.webp"
+  },
+  {
+   "id": 31,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 14,
+    "subcategoryname": "Jackets",
+    "icon": "/static/l4.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 22,
+    "brandname": "Armani Exchange",
+    "icon": "/static/armaniexchange.png"
+   },
+   "productname": "Quilted Jacket",
+   "productdescription": "Diamond quilted jacket with cord collar.",
+   "icon": "/static/l1.png"
+  },
+  {
+   "id": 32,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 14,
+    "subcategoryname": "Jackets",
+    "icon": "/static/l4.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 25,
+    "brandname": "Pepe Jeans",
+    "icon": "/static/pepe.jpeg"
+   },
+   "productname": "Black Wax Jacket",
+   "productdescription": "Waxed cotton field jacket.",
+   "icon": "/static/pp4.png"
+  },
+  {
+   "id": 33,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 17,
+    "brandname": "Adidas",
+    "icon": "/static/adidas.png"
+   },
+   "productname": "Samba OG",
+   "productdescription": "Iconic terrace trainers.",
+   "icon": "/static/ad1.png"
+  },
+  {
+   "id": 34,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 18,
+    "brandname": "Nike",
+    "icon": "/static/nike.png"
+   },
+   "productname": "Jordan Retro Pack",
+   "productdescription": "Two-pair Jordan retro sneaker pack.",
+   "icon": "/static/nk1.png"
+  },
+  {
+   "id": 35,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 23,
+    "brandname": "Dr. Martens",
+    "icon": "/static/drmartins.png"
+   },
+   "productname": "Adrian Tassel Loafer",
+   "productdescription": "Smooth leather tassel loafer.",
+   "icon": "/static/dm1.png"
+  },
+  {
+   "id": 36,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 28,
+    "brandname": "Red Tape",
+    "icon": "/static/rt.png"
+   },
+   "productname": "Formal Derby Shoes",
+   "productdescription": "Classic lace-up derby.",
+   "icon": "/static/rt1.webp"
+  },
+  {
+   "id": 37,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 29,
+    "brandname": "Skechers",
+    "icon": "/static/sk.png"
+   },
+   "productname": "Go Run Sneakers",
+   "productdescription": "Lightweight running shoes.",
+   "icon": "/static/shoes.webp"
+  },
+  {
+   "id": 38,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 16,
+    "subcategoryname": "Accessories",
+    "icon": "/static/ae1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 22,
+    "brandname": "Armani Exchange",
+    "icon": "/static/armaniexchange.png"
+   },
+   "productname": "Leather Wallet",
+   "productdescription": "Embossed leather card wallet.",
+   "icon": "/static/ae1.png"
+  },
+  {
+   "id": 39,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 16,
+    "subcategoryname": "Accessories",
+    "icon": "/static/ae1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 24,
+    "brandname": "Herschel",
+    "icon": "/static/Herschel.png"
+   },
+   "productname": "Classic Backpack",
+   "productdescription": "Everyday backpack with laptop sleeve.",
+   "icon": "/static/hs1.png"
+  },
+  {
+   "id": 40,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 17,
+    "subcategoryname": "Dresses",
+    "icon": "/static/Dress.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 21,
+    "brandname": "Calvin Klein",
+    "icon": "/static/CalvinKlein.png"
+   },
+   "productname": "Black Maxi Coat Dress",
+   "productdescription": "Long sleeve maxi dress.",
+   "icon": "/static/Dress.webp"
+  },
+  {
+   "id": 41,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 17,
+    "subcategoryname": "Dresses",
+    "icon": "/static/Dress.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 30,
+    "brandname": "Tommy Hilfiger",
+    "icon": "/static/tb1.png"
+   },
+   "productname": "Blue Satin Dress",
+   "productdescription": "Draped one-shoulder satin dress.",
+   "icon": "/static/Women.webp"
+  },
+  {
+   "id": 42,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 18,
+    "subcategoryname": "Tops",
+    "icon": "/static/Women_47YTrek.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 25,
+    "brandname": "Pepe Jeans",
+    "icon": "/static/pepe.jpeg"
+   },
+   "productname": "Classic Crew Tee & Jeggings",
+   "productdescription": "Everyday crew neck tee with jeggings.",
+   "icon": "/static/Women_47YTrek.webp"
+  },
+  {
+   "id": 43,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 19,
+    "subcategoryname": "Boots",
+    "icon": "/static/Boots.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 23,
+    "brandname": "Dr. Martens",
+    "icon": "/static/drmartins.png"
+   },
+   "productname": "Knee High Platform Boots",
+   "productdescription": "Patent knee-high platform boots.",
+   "icon": "/static/Boots.webp"
+  },
+  {
+   "id": 44,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 20,
+    "subcategoryname": "Sneakers",
+    "icon": "/static/Women_Shoes.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 26,
+    "brandname": "Puma",
+    "icon": "/static/puma.png"
+   },
+   "productname": "Retro Court Sneakers",
+   "productdescription": "Chunky retro court sneakers.",
+   "icon": "/static/Women_Shoes.webp"
+  }
+ ],
+ "productdetails": [
+  {
+   "id": 25,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 12,
+    "subcategoryname": "Shirts",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 27,
+    "brandname": "Collusion",
+    "icon": "/static/collision.png"
+   },
+   "productid": {
+    "id": 23,
+    "productname": "Striped Revere Collar Shirt",
+    "productdescription": "Relaxed short-sleeve shirt with a revere collar.",
+    "icon": "/static/blue.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 12,
+    "brandid": 27
+   },
+   "productsubname": "Relaxed fit, cotton",
+   "productsubdescription": "Soft cotton, boxy fit, camp collar.",
+   "qty": 40,
+   "price": 1999,
+   "color": "Blue/White",
+   "size": "S,M,L,XL",
+   "offerprice": 1499,
+   "offertype": "Flat 25% off",
+   "icon": "blue.webp,blue1.webp,blue2.webp,blue3.webp"
+  },
+  {
+   "id": 26,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 12,
+    "subcategoryname": "Shirts",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 21,
+    "brandname": "Calvin Klein",
+    "icon": "/static/CalvinKlein.png"
+   },
+   "productid": {
+    "id": 24,
+    "productname": "Pink Oxford Shirt",
+    "productdescription": "Classic long-sleeve oxford shirt.",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 12,
+    "brandid": 21
+   },
+   "productsubname": "Slim fit, button-down",
+   "productsubdescription": "Crisp oxford weave with button-down collar.",
+   "qty": 25,
+   "price": 3499,
+   "color": "Pink",
+   "size": "S,M,L,XL",
+   "offerprice": 2799,
+   "offertype": "Season sale",
+   "icon": "check.webp,check1.webp,check2.webp,check3.webp"
+  },
+  {
+   "id": 27,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 12,
+    "subcategoryname": "Shirts",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 30,
+    "brandname": "Tommy Hilfiger",
+    "icon": "/static/tb1.png"
+   },
+   "productid": {
+    "id": 25,
+    "productname": "Blue Oxford Shirt",
+    "productdescription": "Everyday oversized oxford shirt.",
+    "icon": "/static/shirt.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 12,
+    "brandid": 30
+   },
+   "productsubname": "Oversized fit",
+   "productsubdescription": "Dropped shoulders, longline hem.",
+   "qty": 30,
+   "price": 2999,
+   "color": "Light Blue",
+   "size": "M,L,XL",
+   "offerprice": 0,
+   "offertype": "",
+   "icon": "shirt.webp,shirt1.webp,shirt2.webp,shirt3.webp"
+  },
+  {
+   "id": 28,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 12,
+    "subcategoryname": "Shirts",
+    "icon": "/static/check.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 25,
+    "brandname": "Pepe Jeans",
+    "icon": "/static/pepe.jpeg"
+   },
+   "productid": {
+    "id": 26,
+    "productname": "Floral Print Shirt",
+    "productdescription": "Bold floral print short-sleeve shirt.",
+    "icon": "/static/men1.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 12,
+    "brandid": 25
+   },
+   "productsubname": "Regular fit, viscose",
+   "productsubdescription": "Lightweight viscose, relaxed fit.",
+   "qty": 18,
+   "price": 2499,
+   "color": "Multi",
+   "size": "S,M,L",
+   "offerprice": 1799,
+   "offertype": "Flat 28% off",
+   "icon": "men1.webp,men1_KNFHsR5.webp,men.jpg"
+  },
+  {
+   "id": 29,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 13,
+    "subcategoryname": "Jeans",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 19,
+    "brandname": "Levi's",
+    "icon": "/static/levis.png"
+   },
+   "productid": {
+    "id": 27,
+    "productname": "Baggy Fit Jeans",
+    "productdescription": "Vintage wash baggy jeans.",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 13,
+    "brandid": 19
+   },
+   "productsubname": "Baggy, mid wash",
+   "productsubdescription": "Rigid denim, five-pocket styling.",
+   "qty": 50,
+   "price": 3999,
+   "color": "Mid Blue",
+   "size": "30,32,34,36",
+   "offerprice": 2999,
+   "offertype": "Flat 25% off",
+   "icon": "jeans.webp,jeans1.webp,jeans2.webp,jeans3.webp,jeans4.webp"
+  },
+  {
+   "id": 30,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 13,
+    "subcategoryname": "Jeans",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 21,
+    "brandname": "Calvin Klein",
+    "icon": "/static/CalvinKlein.png"
+   },
+   "productid": {
+    "id": 28,
+    "productname": "Wide Leg Jeans",
+    "productdescription": "Light wash wide-leg jeans.",
+    "icon": "/static/ck2.png",
+    "maincategoryid": 6,
+    "subcategoryid": 13,
+    "brandid": 21
+   },
+   "productsubname": "Wide leg, light wash",
+   "productsubdescription": "90s inspired wide leg.",
+   "qty": 22,
+   "price": 4999,
+   "color": "Light Blue",
+   "size": "30,32,34",
+   "offerprice": 3999,
+   "offertype": "Season sale",
+   "icon": "ck2.png,ck1.png,ck3.png"
+  },
+  {
+   "id": 31,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 13,
+    "subcategoryname": "Jeans",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 20,
+    "brandname": "Lee",
+    "icon": "/static/lee.png"
+   },
+   "productid": {
+    "id": 29,
+    "productname": "Slim Tapered Jeans",
+    "productdescription": "Slim tapered stretch jeans.",
+    "icon": "/static/lv1.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 13,
+    "brandid": 20
+   },
+   "productsubname": "Slim tapered, stretch",
+   "productsubdescription": "Comfort stretch denim.",
+   "qty": 35,
+   "price": 2799,
+   "color": "Indigo",
+   "size": "30,32,34,36",
+   "offerprice": 0,
+   "offertype": "",
+   "icon": "lv1.webp,lv2.webp"
+  },
+  {
+   "id": 32,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 13,
+    "subcategoryname": "Jeans",
+    "icon": "/static/jeans.webp",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 27,
+    "brandname": "Collusion",
+    "icon": "/static/collision.png"
+   },
+   "productid": {
+    "id": 30,
+    "productname": "Wide Leg Trousers",
+    "productdescription": "Washed wide leg trousers.",
+    "icon": "/static/j.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 13,
+    "brandid": 27
+   },
+   "productsubname": "Wide leg, washed",
+   "productsubdescription": "Heavy cotton twill, washed finish.",
+   "qty": 20,
+   "price": 2299,
+   "color": "Khaki",
+   "size": "S,M,L",
+   "offerprice": 1599,
+   "offertype": "Flat 30% off",
+   "icon": "j.webp,j1.webp,j2.webp,j3.webp"
+  },
+  {
+   "id": 33,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 14,
+    "subcategoryname": "Jackets",
+    "icon": "/static/l4.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 22,
+    "brandname": "Armani Exchange",
+    "icon": "/static/armaniexchange.png"
+   },
+   "productid": {
+    "id": 31,
+    "productname": "Quilted Jacket",
+    "productdescription": "Diamond quilted jacket with cord collar.",
+    "icon": "/static/l1.png",
+    "maincategoryid": 6,
+    "subcategoryid": 14,
+    "brandid": 22
+   },
+   "productsubname": "Regular fit, quilted",
+   "productsubdescription": "Lightweight padding, cord collar.",
+   "qty": 15,
+   "price": 8999,
+   "color": "Black",
+   "size": "S,M,L,XL",
+   "offerprice": 6999,
+   "offertype": "Flat 22% off",
+   "icon": "l1.png,l2.png,l3.png,l4.png,l5.png"
+  },
+  {
+   "id": 34,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 14,
+    "subcategoryname": "Jackets",
+    "icon": "/static/l4.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 25,
+    "brandname": "Pepe Jeans",
+    "icon": "/static/pepe.jpeg"
+   },
+   "productid": {
+    "id": 32,
+    "productname": "Black Wax Jacket",
+    "productdescription": "Waxed cotton field jacket.",
+    "icon": "/static/pp4.png",
+    "maincategoryid": 6,
+    "subcategoryid": 14,
+    "brandid": 25
+   },
+   "productsubname": "Waxed cotton",
+   "productsubdescription": "Weather resistant waxed finish.",
+   "qty": 12,
+   "price": 7499,
+   "color": "Black",
+   "size": "M,L,XL",
+   "offerprice": 0,
+   "offertype": "",
+   "icon": "pp4.png,pp2.png,pp3.png,rv2.png"
+  },
+  {
+   "id": 35,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 17,
+    "brandname": "Adidas",
+    "icon": "/static/adidas.png"
+   },
+   "productid": {
+    "id": 33,
+    "productname": "Samba OG",
+    "productdescription": "Iconic terrace trainers.",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6,
+    "subcategoryid": 15,
+    "brandid": 17
+   },
+   "productsubname": "White / Burgundy",
+   "productsubdescription": "Leather upper, gum sole.",
+   "qty": 40,
+   "price": 10999,
+   "color": "White",
+   "size": "7,8,9,10",
+   "offerprice": 9499,
+   "offertype": "Launch offer",
+   "icon": "ad1.png,ad1_4jPFYGz.png,ad3.png"
+  },
+  {
+   "id": 36,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 17,
+    "brandname": "Adidas",
+    "icon": "/static/adidas.png"
+   },
+   "productid": {
+    "id": 33,
+    "productname": "Samba OG",
+    "productdescription": "Iconic terrace trainers.",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6,
+    "subcategoryid": 15,
+    "brandid": 17
+   },
+   "productsubname": "Green suede",
+   "productsubdescription": "Suede upper, gum sole.",
+   "qty": 20,
+   "price": 9999,
+   "color": "Green",
+   "size": "7,8,9,10",
+   "offerprice": 0,
+   "offertype": "",
+   "icon": "ad2.png,ad1.png"
+  },
+  {
+   "id": 37,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 18,
+    "brandname": "Nike",
+    "icon": "/static/nike.png"
+   },
+   "productid": {
+    "id": 34,
+    "productname": "Jordan Retro Pack",
+    "productdescription": "Two-pair Jordan retro sneaker pack.",
+    "icon": "/static/nk1.png",
+    "maincategoryid": 6,
+    "subcategoryid": 15,
+    "brandid": 18
+   },
+   "productsubname": "Low & mid",
+   "productsubdescription": "Premium leather, Air cushioning.",
+   "qty": 10,
+   "price": 15999,
+   "color": "Multi",
+   "size": "8,9,10",
+   "offerprice": 13999,
+   "offertype": "Flat 12% off",
+   "icon": "nk1.png,nk2.png"
+  },
+  {
+   "id": 38,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 23,
+    "brandname": "Dr. Martens",
+    "icon": "/static/drmartins.png"
+   },
+   "productid": {
+    "id": 35,
+    "productname": "Adrian Tassel Loafer",
+    "productdescription": "Smooth leather tassel loafer.",
+    "icon": "/static/dm1.png",
+    "maincategoryid": 6,
+    "subcategoryid": 15,
+    "brandid": 23
+   },
+   "productsubname": "Smooth leather",
+   "productsubdescription": "Goodyear welted, air-cushioned sole.",
+   "qty": 14,
+   "price": 14999,
+   "color": "Black",
+   "size": "7,8,9,10",
+   "offerprice": 0,
+   "offertype": "",
+   "icon": "dm1.png,dm2.png,dm3.png"
+  },
+  {
+   "id": 39,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 28,
+    "brandname": "Red Tape",
+    "icon": "/static/rt.png"
+   },
+   "productid": {
+    "id": 36,
+    "productname": "Formal Derby Shoes",
+    "productdescription": "Classic lace-up derby.",
+    "icon": "/static/rt1.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 15,
+    "brandid": 28
+   },
+   "productsubname": "Genuine leather",
+   "productsubdescription": "Cushioned insole.",
+   "qty": 30,
+   "price": 3999,
+   "color": "Black",
+   "size": "7,8,9,10,11",
+   "offerprice": 1999,
+   "offertype": "Flat 50% off",
+   "icon": "rt1.webp,rt2.webp"
+  },
+  {
+   "id": 40,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 15,
+    "subcategoryname": "Shoes",
+    "icon": "/static/ad1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 29,
+    "brandname": "Skechers",
+    "icon": "/static/sk.png"
+   },
+   "productid": {
+    "id": 37,
+    "productname": "Go Run Sneakers",
+    "productdescription": "Lightweight running shoes.",
+    "icon": "/static/shoes.webp",
+    "maincategoryid": 6,
+    "subcategoryid": 15,
+    "brandid": 29
+   },
+   "productsubname": "Knit upper",
+   "productsubdescription": "Responsive foam midsole.",
+   "qty": 28,
+   "price": 6999,
+   "color": "White",
+   "size": "7,8,9,10",
+   "offerprice": 5599,
+   "offertype": "Flat 20% off",
+   "icon": "shoes.webp,shoes_AhANTDp.webp,shoes_WXiTYfz.webp"
+  },
+  {
+   "id": 41,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 16,
+    "subcategoryname": "Accessories",
+    "icon": "/static/ae1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 22,
+    "brandname": "Armani Exchange",
+    "icon": "/static/armaniexchange.png"
+   },
+   "productid": {
+    "id": 38,
+    "productname": "Leather Wallet",
+    "productdescription": "Embossed leather card wallet.",
+    "icon": "/static/ae1.png",
+    "maincategoryid": 6,
+    "subcategoryid": 16,
+    "brandid": 22
+   },
+   "productsubname": "Bi-fold, gift box",
+   "productsubdescription": "Genuine leather, gift boxed with key ring.",
+   "qty": 25,
+   "price": 4999,
+   "color": "Black",
+   "size": "One Size",
+   "offerprice": 3999,
+   "offertype": "Gift offer",
+   "icon": "ae1.png,ae2.png,ae3.png"
+  },
+  {
+   "id": 42,
+   "maincategoryid": {
+    "id": 6,
+    "maincategoryname": "Men",
+    "icon": "/static/MEN.webp"
+   },
+   "subcategoryid": {
+    "id": 16,
+    "subcategoryname": "Accessories",
+    "icon": "/static/ae1.png",
+    "maincategoryid": 6
+   },
+   "brandid": {
+    "id": 24,
+    "brandname": "Herschel",
+    "icon": "/static/Herschel.png"
+   },
+   "productid": {
+    "id": 39,
+    "productname": "Classic Backpack",
+    "productdescription": "Everyday backpack with laptop sleeve.",
+    "icon": "/static/hs1.png",
+    "maincategoryid": 6,
+    "subcategoryid": 16,
+    "brandid": 24
+   },
+   "productsubname": "Camo / Blush",
+   "productsubdescription": "Water resistant, 20L.",
+   "qty": 18,
+   "price": 5999,
+   "color": "Camo",
+   "size": "One Size",
+   "offerprice": 4999,
+   "offertype": "Flat 16% off",
+   "icon": "hs1.png,hs3.png"
+  },
+  {
+   "id": 43,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 17,
+    "subcategoryname": "Dresses",
+    "icon": "/static/Dress.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 21,
+    "brandname": "Calvin Klein",
+    "icon": "/static/CalvinKlein.png"
+   },
+   "productid": {
+    "id": 40,
+    "productname": "Black Maxi Coat Dress",
+    "productdescription": "Long sleeve maxi dress.",
+    "icon": "/static/Dress.webp",
+    "maincategoryid": 7,
+    "subcategoryid": 17,
+    "brandid": 21
+   },
+   "productsubname": "Maxi, fitted waist",
+   "productsubdescription": "Flowing skirt, fitted bodice.",
+   "qty": 15,
+   "price": 5999,
+   "color": "Black",
+   "size": "XS,S,M,L",
+   "offerprice": 4499,
+   "offertype": "Flat 25% off",
+   "icon": "Dress.webp,Dress_PqHKpxf.webp"
+  },
+  {
+   "id": 44,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 17,
+    "subcategoryname": "Dresses",
+    "icon": "/static/Dress.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 30,
+    "brandname": "Tommy Hilfiger",
+    "icon": "/static/tb1.png"
+   },
+   "productid": {
+    "id": 41,
+    "productname": "Blue Satin Dress",
+    "productdescription": "Draped one-shoulder satin dress.",
+    "icon": "/static/Women.webp",
+    "maincategoryid": 7,
+    "subcategoryid": 17,
+    "brandid": 30
+   },
+   "productsubname": "Satin, draped",
+   "productsubdescription": "Statement shoulder, midi length.",
+   "qty": 12,
+   "price": 6999,
+   "color": "Blue",
+   "size": "XS,S,M,L",
+   "offerprice": 0,
+   "offertype": "",
+   "icon": "Women.webp,Women_5ZGWBxn.webp,Women_qJahOTS.webp"
+  },
+  {
+   "id": 45,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 18,
+    "subcategoryname": "Tops",
+    "icon": "/static/Women_47YTrek.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 25,
+    "brandname": "Pepe Jeans",
+    "icon": "/static/pepe.jpeg"
+   },
+   "productid": {
+    "id": 42,
+    "productname": "Classic Crew Tee & Jeggings",
+    "productdescription": "Everyday crew neck tee with jeggings.",
+    "icon": "/static/Women_47YTrek.webp",
+    "maincategoryid": 7,
+    "subcategoryid": 18,
+    "brandid": 25
+   },
+   "productsubname": "Regular fit tee",
+   "productsubdescription": "Soft cotton jersey.",
+   "qty": 40,
+   "price": 1499,
+   "color": "Blue/Black",
+   "size": "XS,S,M,L",
+   "offerprice": 999,
+   "offertype": "Flat 33% off",
+   "icon": "Women_47YTrek.webp,Women_8qjZVuK.webp"
+  },
+  {
+   "id": 46,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 19,
+    "subcategoryname": "Boots",
+    "icon": "/static/Boots.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 23,
+    "brandname": "Dr. Martens",
+    "icon": "/static/drmartins.png"
+   },
+   "productid": {
+    "id": 43,
+    "productname": "Knee High Platform Boots",
+    "productdescription": "Patent knee-high platform boots.",
+    "icon": "/static/Boots.webp",
+    "maincategoryid": 7,
+    "subcategoryid": 19,
+    "brandid": 23
+   },
+   "productsubname": "Patent, platform",
+   "productsubdescription": "Chunky sole, side zip.",
+   "qty": 10,
+   "price": 12999,
+   "color": "Black",
+   "size": "4,5,6,7",
+   "offerprice": 10999,
+   "offertype": "Flat 15% off",
+   "icon": "Boots.webp,Boots_07D5P6T.webp,Boots_2y8GoNS.webp"
+  },
+  {
+   "id": 47,
+   "maincategoryid": {
+    "id": 7,
+    "maincategoryname": "Women",
+    "icon": "/static/Women.webp"
+   },
+   "subcategoryid": {
+    "id": 20,
+    "subcategoryname": "Sneakers",
+    "icon": "/static/Women_Shoes.webp",
+    "maincategoryid": 7
+   },
+   "brandid": {
+    "id": 26,
+    "brandname": "Puma",
+    "icon": "/static/puma.png"
+   },
+   "productid": {
+    "id": 44,
+    "productname": "Retro Court Sneakers",
+    "productdescription": "Chunky retro court sneakers.",
+    "icon": "/static/Women_Shoes.webp",
+    "maincategoryid": 7,
+    "subcategoryid": 20,
+    "brandid": 26
+   },
+   "productsubname": "Leather, suede panels",
+   "productsubdescription": "Padded collar, rubber cupsole.",
+   "qty": 24,
+   "price": 5999,
+   "color": "White/Khaki",
+   "size": "4,5,6,7",
+   "offerprice": 4799,
+   "offertype": "Flat 20% off",
+   "icon": "Women_Shoes.webp,Women Shoes.webp"
+  }
+ ],
+ "banner": {
+  "id": 3,
+  "bannerdescription": "Home page banners",
+  "icon": "1.webp,2.webp,3.webp,4.webp,5.webp,6.webp"
+ }
+}

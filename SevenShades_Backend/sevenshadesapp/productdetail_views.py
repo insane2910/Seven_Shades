@@ -5,17 +5,27 @@ from rest_framework import status
 from sevenshadesapp.models import ProductDetail,Product,Brand
 from sevenshadesapp.serializer import ProductDetailSerializer,ProductDetailGetSerializer,Product,ProductGetSerializer,BrandSerializer
 from rest_framework.decorators import api_view
+import os
 from django.core.files.storage import default_storage
 
 # Create your views here.
 
 def Upload_Files(files):
+    """Save every uploaded 'icon' file into static/ and return the stored names, comma separated."""
     iconname=[]
     for uploaded_file in files.getlist('icon'):
             file_path = default_storage.save('static/' + uploaded_file.name, uploaded_file)
-            print(file_path)
-            iconname.append(uploaded_file.name)
+            # storage may rename the file to avoid collisions, so keep the name it actually used
+            iconname.append(os.path.basename(file_path))
     return ",".join(iconname)
+
+
+def _plain_data(request):
+    """request.data is an immutable QueryDict for multipart posts; return a mutable plain dict."""
+    try:
+        return {key: request.data.get(key) for key in request.data.keys()}
+    except AttributeError:
+        return dict(request.data)
 
 
 
@@ -24,17 +34,17 @@ def ProductDetail_Submit(request):  # This API is called by "axios", result is r
     
     try:
         if request.method=='POST':
-            print("FILLEEEEES",dict(request.FILES))
-            filenames=Upload_Files(request.FILES)
-            request.data['icon'] = filenames
-            print(request.data)
-            productdetail_serializer=ProductDetailSerializer(data=request.data) #input data by user via 'react' is set to 'data' 
+            data=_plain_data(request)
+            data['icon'] = Upload_Files(request.FILES)
+            productdetail_serializer=ProductDetailSerializer(data=data) #input data by user via 'react' is set to 'data' 
 
-        if(productdetail_serializer.is_valid()):  #checking data entered is valid or not
-           productdetail_serializer.save()       #then data is saved
-           return JsonResponse({"message":'Product Detail Submitted Successfully',"status":True},safe=False) 
-        else:
-            return JsonResponse({"message":'Fail To Submit',"status":False},safe=False)
+            if(productdetail_serializer.is_valid()):  #checking data entered is valid or not
+               productdetail_serializer.save()       #then data is saved
+               return JsonResponse({"message":'Product Detail Submitted Successfully',"status":True},safe=False) 
+            else:
+                print("Validation errors:",productdetail_serializer.errors)
+                return JsonResponse({"message":'Fail To Submit',"status":False},safe=False)
+        return JsonResponse({"message":'Fail To Submit',"status":False},safe=False)
     
     except Exception as e:
         print("Error submit:",e)
@@ -62,7 +72,10 @@ def EditProductDetail_Icon(request):  # This API is called by "axios", result is
     try:
         if request.method=='POST':
             productdetail_data=ProductDetail.objects.get(pk=request.data['id'])
-            productdetail_data.icon=request.data['icon'] #new icon is set/updated to 'icon' field of database
+            filenames=Upload_Files(request.FILES)
+            if not filenames:
+                return JsonResponse({"message":'No image uploaded',"status":False},safe=False)
+            productdetail_data.icon=filenames #new icon(s) saved to static/ and names stored in 'icon' field
             productdetail_data.save()
             return JsonResponse({"message":'Product Detail Icon Upated Successfully',"status":True},safe=False) 
         else:

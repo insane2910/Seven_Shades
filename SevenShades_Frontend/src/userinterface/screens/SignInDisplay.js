@@ -7,7 +7,7 @@ import TextField from '@mui/material/TextField';
  import { Grid } from "@mui/material";
 import PaymentFooterComponent from '../components/PaymentFooterComponent';
 import { serverURL } from "../../services/FetchDjangoApiService"
-import { useDispatch } from 'react-redux'; 
+import { useDispatch, useSelector } from 'react-redux'; 
 import Link from '@mui/material/Link';
  
 import Box from '@mui/material/Box';
@@ -41,8 +41,10 @@ export default function AdminLOgin() {
   const [password,setPassword]=useState('') 
   var dispatch=useDispatch() 
   var navigate=useNavigate()
+  var cart=useSelector(state=>state.product)
   const handleSubmit = async() => {
-    
+    if(!mobileno || !password)
+    { alert('Please enter mobile number and password'); return }
     var body={mobile:mobileno,pwd:password}
     var result=await postData('check_user_login',body)
     if(result.status)
@@ -51,10 +53,11 @@ export default function AdminLOgin() {
       dispatch({type:'ADD_USER',payload:[mobileno,result.data[0]]})
       
       
-      navigate('/home')
+      // if the customer came here from the bag, continue to checkout
+      navigate(Object.keys(cart).length>0?'/displaycheckout':'/home')
     }
     else
-     alert('Invalid Admin Id Password')
+     alert('Invalid mobile number or password')
 
   
    
@@ -66,7 +69,7 @@ export default function AdminLOgin() {
     <Grid item xs={12} md={8}>
     <div style={{ padding:'2%',color:'#000',fontWeight:'bold',justifyContent:'center',textAlign:'center',fontSize:'3vw',fontFamily: "League Gothic",letterSpacing: 1 }}>
       
-    SevenShades<div style={{fontSize:'1.5vw'}}>CHECK OUT</div></div>
+    <span style={{cursor:'pointer'}} onClick={()=>navigate('/home')}>SevenShades</span><div style={{fontSize:'1.5vw'}}>SIGN IN</div></div>
     <div style={{width:'100%',backgroundColor:'white',padding:'2%'}}>
     <ThemeProvider theme={defaultTheme}>
       <Container   maxWidth="xs">
@@ -103,6 +106,7 @@ export default function AdminLOgin() {
               id="password"
               autoComplete="current-password"
               onChange={(e)=>setPassword(e.target.value)}
+              onKeyDown={(e)=>{if(e.key==='Enter')handleSubmit()}}
             />
             
             <Button

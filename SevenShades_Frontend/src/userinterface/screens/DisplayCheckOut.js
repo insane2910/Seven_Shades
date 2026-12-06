@@ -20,8 +20,8 @@ import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { postData } from "../../services/FetchDjangoApiService";
-import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { useNavigate, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 function Copyright(props) {
@@ -48,8 +48,8 @@ const defaultTheme = createTheme();
 
 export default function AdminLOgin() {
   var navigate = useNavigate();
+  var dispatch = useDispatch();
   const user = useSelector((state) => state.user);
-  console.log("CHECKOUT", user);
   const userData = Object.values(user)[0];
 
   const cartData = useSelector((state) => state.product);
@@ -89,15 +89,20 @@ export default function AdminLOgin() {
     description: "some description",
     image: `${serverURL}/static/logo.jpg`,
     handler: function (response) {
-      alert(response.razorpay_payment_id);
+      dispatch({ type: "CLEAR_CART" });
+      Swal.fire({
+        icon: "success",
+        title: "Order placed!",
+        text: `Payment successful. Payment id: ${response.razorpay_payment_id}`,
+      }).then(() => navigate("/home"));
     },
     prefill: {
       name: userData?.firstname,
       contact: userData?.mobileno,
-      email: userData?.email,
+      email: userData?.emailid,
     },
     notes: {
-      address: "some address",
+      address: addressList.length > 0 ? `${addressList[0].address}, ${addressList[0].city}` : "",
     },
     theme: {
       color: "blue",
@@ -106,7 +111,19 @@ export default function AdminLOgin() {
   };
 
   const handlePayment = async () => {
+    if (addressList.length == 0) {
+      Swal.fire({ icon: "warning", title: "Please add a delivery address first", toast: true, position: "top-end", showConfirmButton: false, timer: 2000 });
+      setOpen(true);
+      return;
+    }
+    if (!window.Razorpay) {
+      Swal.fire({ icon: "error", title: "Payment gateway could not load. Check your internet connection.", toast: true, position: "top-end", showConfirmButton: false, timer: 2500 });
+      return;
+    }
     var rzp1 = new window.Razorpay(options);
+    rzp1.on("payment.failed", function (response) {
+      Swal.fire({ icon: "error", title: "Payment failed", text: response.error?.description });
+    });
     rzp1.open();
   };
 
@@ -120,12 +137,12 @@ export default function AdminLOgin() {
   /*************************************** */
 
   const fetchUserAddress = async () => {
+    if (!userData) return;
     var result = await postData("fetch_user_address", {
       mobile: userData?.mobileno,
     });
     if (result.status) {
       setAddressList(result.data);
-      setOpen(false);
     } else {
       setOpen(true);
     }
@@ -137,7 +154,7 @@ export default function AdminLOgin() {
   const showAddressList = () => {
     return addressList?.map((item) => {
       return (
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div key={item.id} style={{ display: "flex", flexDirection: "column", fontWeight: "normal", marginTop: 8, paddingBottom: 8, borderBottom: "1px solid #ececec" }}>
           <div>{item.address}</div>
           <div>
             {item.city},{item.country}
@@ -575,7 +592,7 @@ export default function AdminLOgin() {
                   fullWidth
                   name="address"
                   type="address"
-                  id="address"
+                  id="city"
                   autoComplete="address"
                   onChange={(e) => setCity(e.target.value)}
                 />
@@ -590,7 +607,7 @@ export default function AdminLOgin() {
                   fullWidth
                   name="address"
                   type="address"
-                  id="address"
+                  id="postcode"
                   autoComplete="address"
                   onChange={(e) => setPostCode(e.target.value)}
                 />
@@ -618,6 +635,10 @@ export default function AdminLOgin() {
   };
 
   const handleSubmit = async () => {
+    if (!address || !city || !postcode) {
+      Swal.fire({ position: "top-end", icon: "warning", title: "Please fill address, city and postcode", showConfirmButton: false, timer: 1800, toast: true });
+      return;
+    }
     var formData = new FormData();
     formData.append("country", country);
     formData.append("address", address);
@@ -636,6 +657,8 @@ export default function AdminLOgin() {
         toast: true,
       });
       setOpen(false);
+      setAddress(""); setCity(""); setPostCode("");
+      fetchUserAddress();
     } else {
       Swal.fire({
         position: "top-end",
@@ -771,18 +794,14 @@ export default function AdminLOgin() {
     );
   };
 
-  const showAddress = () => {
-    return addressList.map((item) => {
-      return (
-        <div>
-          <div>{userData?.address} </div>
-          <div>
-            {userData?.city}, {userData?.country},{userData?.postcode}{" "}
-          </div>
-        </div>
-      );
-    });
-  };
+  if (!userData) return <Navigate to="/signindisplay" replace />;
+  if (items.length == 0)
+    return (
+      <div style={{ padding: 60, textAlign: "center", backgroundColor: "#ececec", minHeight: "60vh" }}>
+        <div style={{ fontSize: 24, fontWeight: "bold" }}>Your bag is empty</div>
+        <button onClick={() => navigate("/home")} style={{ marginTop: 20, background: "#000", color: "#fff", padding: "10px 30px", border: "none", fontWeight: "bold", cursor: "pointer" }}>CONTINUE SHOPPING</button>
+      </div>
+    );
 
   return (
     <div
@@ -816,7 +835,7 @@ export default function AdminLOgin() {
                 alignItems: "center",
               }}
             >
-              <div style={{ flex: "none", textAlign: "left" }}>SevenShades</div>
+              <div style={{ flex: "none", textAlign: "left", cursor: "pointer" }} onClick={() => navigate("/home")}>SevenShades</div>
               <div
                 style={{
                   fontSize: "2vw",
@@ -872,13 +891,11 @@ export default function AdminLOgin() {
                     marginBottom: "2%",
                   }}
                 >
-                  {addressList.length == 0 ? (
+                  {!open ? (
                     <div>
-                      <Button>ADD NEW ADDRESS</Button>
+                      <Button onClick={() => setOpen(true)}>ADD NEW ADDRESS</Button>
                     </div>
-                  ) : (
-                    showAddress()
-                  )}
+                  ) : null}
                 </div>
               </Box>
             </div>

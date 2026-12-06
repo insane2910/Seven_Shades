@@ -57,7 +57,7 @@ export default function DisplayProductDetail()
               
               
               
-              { title: 'Icon',render:(row)=><div style={{width:110,display:'flex',flexWrap:'wrap'}}>{row?.icon?.split(',').map((item)=><img src={` ${serverURL}/static/${item}`} style={{margin:2,width:30,height:30,borderRadius:5}}/>)}</div>}
+              { title: 'Icon',render:(row)=><div style={{width:110,display:'flex',flexWrap:'wrap'}}>{row?.icon?.split(',').map((item)=><img src={`${serverURL}/static/${item}`} style={{margin:2,width:30,height:30,borderRadius:5}}/>)}</div>}
             ]}
             data={productDetailList}  //fetch all products     
             actions={[
@@ -128,8 +128,8 @@ export default function DisplayProductDetail()
     setOfferPrice(rowData.offerprice)
     setOfferType(rowData.offertype)
 
-    setIcon({file:`${serverURL}${rowData.icon}`,bytes:''})
-    setTempIcon(`${serverURL}${rowData.icon}`)
+    setIcon({file:`${serverURL}/static/${(rowData.icon||'').split(',')[0]}`,bytes:''})
+    setTempIcon(`${serverURL}/static/${(rowData.icon||'').split(',')[0]}`)
     setOpen(true)
     fetchAllSubcategory(rowData.maincategoryid.id)
     fetchAllProduct(rowData.subcategoryid.id)
@@ -232,7 +232,8 @@ useEffect(function(){
   }
 
     const handleChange=(event)=>{
-        setIcon({file:URL.createObjectURL(event.target.files[0]),bytes:event.target.files[0]})
+        // several images can be chosen; all of them replace the current gallery
+        setIcon({file:URL.createObjectURL(event.target.files[0]),bytes:Object.values(event.target.files)})
         setBtnStatus(false)
   }
 
@@ -247,7 +248,7 @@ useEffect(function(){
     const handleEditIcon=async()=>{
     var formData=new FormData()
     formData.append('id',id)
-    formData.append('icon',icon.bytes)
+    ;(Array.isArray(icon.bytes)?icon.bytes:[icon.bytes]).forEach(file=>formData.append('icon',file))
     var result=await postData('editproductdetail_icon',formData)
     if(result.status)
     {
@@ -469,7 +470,7 @@ useEffect(function(){
               <div>
                 <Button variant="contained" component='label'>
                     Upload Icon
-                    <input type="file" hidden accept="images/*" onChange={handleChange}/>
+                    <input type="file" hidden multiple accept="image/*" onChange={handleChange}/>
                 </Button>
                 </div>:<div><Button onClick={handleEditIcon}>Save</Button><Button onClick={handleCancel}>Cancel</Button></div>}
             </Grid>

@@ -3,8 +3,8 @@ import {Grid} from "@mui/material";
 export default function Bottom(props)
 {
     var bottomitems=[{id:'1',headingname:'HELP & INFORMATION',subheadingname:["Help","Track order","Delivery & returns","Sitemap"]},
-    {id:'2',headingname:'ABOUT ASOS',subheadingname:["About us","Careers at ASOS","Corporate responsibility","Investors' site"]},
-    {id:'3',headingname:'MORE FROM ASOS',subheadingname:["Mobile and ASOS apps","ASOS Marketplace","Gift vouchers","Black Friday","ASOS x Thrift+","Discover the ASOS Credit Card","Help Improve the ASOS Website"]},]
+    {id:'2',headingname:'ABOUT SEVENSHADES',subheadingname:["About us","Careers at SevenShades","Corporate responsibility","Investors' site"]},
+    {id:'3',headingname:'MORE FROM SEVENSHADES',subheadingname:["SevenShades mobile app","Gift vouchers","Black Friday","SevenShades gift cards","Help improve SevenShades"]},]
     
     var countryitems=[{id:'1',icon:'c1.png'},
     {id:'2',icon:'c2.png'},

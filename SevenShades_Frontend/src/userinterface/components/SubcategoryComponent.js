@@ -1,4 +1,5 @@
 import { serverURL } from "../../services/FetchDjangoApiService"
+import { useNavigate } from "react-router-dom"
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -12,6 +13,7 @@ export default function SubcategoryComponent(props)
    const md_matches = useMediaQuery(theme.breakpoints.down('md'));
    const sm_matches = useMediaQuery(theme.breakpoints.down('sm'));   
 const sldr=useRef()
+const navigate=useNavigate()
    var items=props.data
   console.log(props.data)
      
@@ -37,11 +39,11 @@ const sldr=useRef()
     
    const showAllItems=()=>{
     return items.map((item)=>{
-       return <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
+       return <div key={item.id} onClick={()=>navigate('/productshome',{state:{pageview:'Subcategory',products:item}})} style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',cursor:'pointer'}}>
              <div>
-                <img src={`${serverURL}${item.icon}`} loading="lazy" style={{width:'90%',height:'100%'}}/>
+                <img src={`${serverURL}${item.icon}`} loading="lazy" style={{width:'90%',aspectRatio:'476/608',objectFit:'cover'}}/>
              </div>
-             <div style={{fontWeight:'bold',fontSize:20,letterSpacing:0.5}} >
+             <div style={{fontWeight:'bold',fontSize:20,letterSpacing:0.5,textAlign:'center'}} >
                 {item.subcategoryname}
              </div>
              

@@ -78,7 +78,7 @@ class UserAddressSerializer(serializers.ModelSerializer):
         fields = '__all__'                
 #UserAddressGetSerializer
 class UserAddressGetSerializer(serializers.ModelSerializer):
-    mobileno=UserAddressSerializer(many=False)
+    mobileno=UserSerializer(many=False)
     class Meta:
         model = UserAddress
         fields = '__all__'        

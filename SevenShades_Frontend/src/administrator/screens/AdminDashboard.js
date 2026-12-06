@@ -34,7 +34,14 @@ export default function AdminDashboard(props){
   const classes=useStyles();
   const navigate=useNavigate();
  
-  const admin=JSON.parse(localStorage?.getItem('ADMIN'))
+  var admin=null
+  try{ admin=JSON.parse(localStorage.getItem('ADMIN')) }catch(e){}
+  const handleLogout=()=>{
+    localStorage.removeItem('ADMIN')
+    navigate('/adminlogin')
+  }
+  if(!admin)
+    return <Navigate to="/adminlogin" replace />
  
  
   
@@ -61,7 +68,7 @@ export default function AdminDashboard(props){
                   <Divider />
                  
                   <ListItem disablePadding>
-                    <ListItemButton>
+                    <ListItemButton onClick={()=>navigate('/admindashboard/displayallcategory')}>
                       <ListItemIcon>
                         <DashboardIcon />
                       </ListItemIcon>
@@ -139,7 +146,7 @@ export default function AdminDashboard(props){
 
                   <Divider />
                   <ListItem disablePadding>
-                    <ListItemButton >
+                    <ListItemButton onClick={handleLogout}>
                       <ListItemIcon>
                         <ExitToAppIcon />
                       </ListItemIcon>
@@ -166,6 +173,7 @@ export default function AdminDashboard(props){
               <Route element={<Banners />} path="/banners" />
               <Route element={<Brand />} path="/brand" />
               <Route element={<DisplayAllBrand />} path="/displayallbrand" />
+              <Route element={<Navigate to="/admindashboard/displayallcategory" replace />} path="/" />
               
 
              

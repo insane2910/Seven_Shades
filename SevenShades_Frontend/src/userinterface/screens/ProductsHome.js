@@ -5,31 +5,44 @@ import SubSubcategoryComponent from '../components/SubSubcategoryComponent'
 import { useLocation } from "react-router-dom"
 import { postData } from "../../services/FetchDjangoApiService"
 import { useEffect,useState } from "react"
+
+// pageview tells us how the user got here and which API lists the products
+const VIEWS={
+    TwoComponent:{api:'user_products_maincategory',body:(p)=>({maincategoryid:p.id}),title:(p)=>p.maincategoryname},
+    Subcategory:{api:'user_products_subcategory',body:(p)=>({subcategoryid:p.id}),title:(p)=>p.subcategoryname},
+    Brand:{api:'user_products_brand',body:(p)=>({brandid:p.id}),title:(p)=>p.brandname},
+    Search:{api:'user_product_search',body:(p)=>({search:p.search}),title:(p)=>`"${p.search}"`},
+}
+
 export default function ProductsHome(props)
 {   var location=useLocation()
-    console.log('LLOOCCAATTTION:',location)
     const [productList,setProductList]=useState([])
-    var pageview=location.state.pageview
-    var products=location.state.products
+    const [loading,setLoading]=useState(true)
+    var pageview=location.state?.pageview||'TwoComponent'
+    var products=location.state?.products
+    var view=VIEWS[pageview]
+
     const setPageView=async()=>{
-       
-        console.log("xxxxxxxxxxxxxxxxxxxxxxxxx:",products)
-        if(pageview=='TwoComponent')
+        setLoading(true)
+        if(view && products)
         {
-          var result=await postData('user_products_maincategory',{maincategoryid:products.id})
-          console.log("RRRRESSS:",result)
-          setProductList(result.data)
+          var result=await postData(view.api,view.body(products))
+          setProductList(result?.data||[])
         }
-}
-useEffect(function(){
-    setPageView()
-},[])
+        else
+          setProductList([])
+        setLoading(false)
+    }
+    useEffect(function(){
+        setPageView()
+        window.scrollTo(0,0)
+    },[location.key])
 
     return(<div style={{position:'relative'}}>
-     <Header /> 
+     <Header />
      <div style={{display:'flex',width:'99%',flexDirection:'column',justifyContent:'center',alignItems:'center'}}>
     <div style={{marginTop:30,width:'98%',display:'flex',justifyContent:'center'}}>
-     <SubSubcategoryComponent category={products?.maincategoryname} data={productList} />
+     <SubSubcategoryComponent category={view&&products?view.title(products):''} data={productList} loading={loading} />
     </div>
     <div style={{ borderTop:'1px solid #ececec', height:20, margin:0.1 }}></div>
     <div style={{margin:10,width:'98%',display:'flex',justifyContent:'center'}}>
@@ -38,7 +51,7 @@ useEffect(function(){
     <div style={{backgroundColor: '#ececec',width:'98%',display:'flex',justifyContent:'space-between',padding:0,marginLeft:0,marginRight:0}} >
      <Bottom />
     </div>
-    </div>   
+    </div>
     </div>)
-    
+
 }

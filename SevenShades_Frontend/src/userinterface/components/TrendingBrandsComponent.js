@@ -1,4 +1,5 @@
 import { serverURL } from "../../services/FetchDjangoApiService"
+import { useNavigate } from "react-router-dom"
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -13,6 +14,7 @@ export default function TrendingBrandsComponent(props)
     const md_matches = useMediaQuery(theme.breakpoints.down('md'));
     const sm_matches = useMediaQuery(theme.breakpoints.down('sm'));   
  const sldr=useRef()
+ const navigate=useNavigate()
     var items=props.data
  
       
@@ -39,9 +41,9 @@ export default function TrendingBrandsComponent(props)
   
     const showAllItems=()=>{
         return items.map((item)=>{
-            return <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center', marginRight:40, marginBottom:20 }}>
+            return <div key={item.id} title={item.brandname} onClick={()=>navigate('/productshome',{state:{pageview:'Brand',products:item}})} style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center', marginRight:40, marginBottom:20, cursor:'pointer' }}>
                   <div>
-                    <img src={`${serverURL}${item.icon}`} loading="lazy" style={{width:80,height:80}}/>
+                    <img src={`${serverURL}${item.icon}`} loading="lazy" style={{width:80,height:80,objectFit:'contain'}}/>
                     </div> 
                     
                     </div>

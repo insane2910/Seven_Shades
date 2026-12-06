@@ -254,7 +254,7 @@ function listAllCategory() {
                 <div>
                 <Button  variant="contained" component='label'>
                     Upload Icon
-                    <input  type='file' hidden accept="images/*"  onChange={handleChange} />
+                    <input  type='file' hidden accept="image/*"  onChange={handleChange} />
                 </Button>
                 {formError.icon?<div style={{fontFamily:'"Roboto","Helvetica","Arial",sans-serif',marginTop:5,color:'#d32f2f',fontSize:'0.75rem',fontWeight:400,}}>{formError.icon}</div>:<></>}
                 </div>:<div><Button onClick={handleEditIcon}>Save</Button><Button onClick={handleCancel}>Cancel</Button></div>}
